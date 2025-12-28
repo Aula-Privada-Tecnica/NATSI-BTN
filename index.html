@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Botón de Acceso NATSI - Adaptable</title>
+    <style>
+        :root {
+            --cyan: #00f2fe;
+            --purple: #9d50bb;
+            --bg-dark: #0d0d0d;
+        }
+
+        /* --- CONTENEDOR FLOTANTE ADAPTABLE --- */
+        .natsi-button-container {
+            position: fixed;
+            /* Se ajusta según el tamaño de pantalla */
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        /* --- EL BOTÓN (DIMENSIONES DINÁMICAS) --- */
+        .natsi-btn {
+            /* Tamaño base para escritorio */
+            width: 80px;
+            height: 80px;
+            background: var(--bg-dark);
+            border-radius: 50%;
+            border: 2px solid var(--cyan);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+            overflow: hidden;
+            padding: 10px;
+            -webkit-tap-highlight-color: transparent; /* Elimina recuadro azul en móviles */
+        }
+
+        /* Animación de pulso del borde exterior */
+        .natsi-btn {
+            animation: border-pulse 2s infinite;
+        }
+
+        @keyframes border-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 242, 254, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 242, 254, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 242, 254, 0); }
+        }
+
+        /* Efecto Hover (Solo para dispositivos con mouse) */
+        @media (hover: hover) {
+            .natsi-btn:hover {
+                transform: scale(1.1) translateY(-5px);
+                border-color: var(--purple);
+                box-shadow: 0 0 30px rgba(157, 80, 187, 0.6);
+            }
+        }
+
+        /* Etiqueta de texto flotante */
+        .natsi-label {
+            background: rgba(157, 80, 187, 0.9);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 10px;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 12px;
+            font-weight: bold;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: 0.3s;
+            pointer-events: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .natsi-button-container:hover .natsi-label {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* El SVG de NATSI */
+        .natsi-btn svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 5px var(--cyan));
+        }
+
+        /* Animación: Palpitación del Núcleo */
+        #core-ring {
+            transform-origin: center;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); opacity: 0.8; stroke-width: 5; }
+            50% { transform: scale(1.15); opacity: 1; stroke-width: 7; }
+            100% { transform: scale(1); opacity: 0.8; stroke-width: 5; }
+        }
+
+        /* --- MEDIA QUERIES PARA PANTALLAS MÓVILES --- */
+        @media (max-width: 600px) {
+            .natsi-button-container {
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .natsi-btn {
+                width: 65px;  /* Más pequeño en móviles */
+                height: 65px;
+                border-width: 1.5px;
+            }
+
+            .natsi-label {
+                font-size: 10px;
+                padding: 4px 10px;
+            }
+            
+            /* En móviles, la etiqueta se muestra un poco más fácil */
+            .natsi-button-container:active .natsi-label {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Para pantallas extremadamente pequeñas */
+        @media (max-width: 350px) {
+            .natsi-btn {
+                width: 55px;
+                height: 55px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="natsi-button-container">
+        <div class="natsi-label">Consultar a NATSI</div>
+        <div class="natsi-btn" onclick="openNatsi()">
+            <svg viewBox="0 0 100 100">
+                <defs>
+                    <linearGradient id="gradCyan" x1="0%" y1="0%" x2="100%">
+                        <stop offset="0%" style="stop-color:#00f2fe"/>
+                        <stop offset="100%" style="stop-color:#4facfe"/>
+                    </linearGradient>
+                    <linearGradient id="gradPurple" x1="0%" y1="0%" x2="100%">
+                        <stop offset="0%" style="stop-color:#9d50bb"/>
+                        <stop offset="100%" style="stop-color:#6e48aa"/>
+                    </linearGradient>
+                </defs>
+                <path fill="none" stroke="url(#gradCyan)" stroke-width="5" d="M25,50 Q25,15 50,15 T75,50" />
+                <path id="core-ring" fill="none" stroke="url(#gradPurple)" stroke-width="5" d="M50,25 Q85,25 85,50 T50,75 T15,50 T50,25" />
+                <path fill="none" stroke="url(#gradCyan)" stroke-width="5" d="M25,50 Q25,85 50,85 T75,50" />
+            </svg>
+        </div>
+    </div>
+
+    <script>
+function openNatsi() {
+
+            const urlAsistente = '#'; 
+            
+            window.open(urlAsistente, '_blank'); 
+        }
+    </script>
+
+</body>
+</html>
